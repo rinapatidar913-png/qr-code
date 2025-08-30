@@ -1,0 +1,133 @@
+.health-status {
+    background: #f0f9ff;
+    border-left: 4px solid #0369a1;
+    padding: 20px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.status-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e, 0 0 20px #22c55e;
+}
+
+.status-text {
+    font-size: 18px;
+    font-weight: bold;
+    color: #075985;
+}
+
+.notes-section h4 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #075985;
+    margin-bottom: 10px;
+}
+
+.notes-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.notes-list li {
+    background: white;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #334155;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.chatbot-container {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 350px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden;
+    z-index: 1000;
+    transition: all 0.3s ease-in-out;
+}
+
+.chatbot-header {
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+}
+
+.chatbot-header h4 {
+    font-weight: bold;
+}
+
+.chatbot-body {
+    padding: 15px;
+    height: 300px;
+    overflow-y: auto;
+}
+
+.chat-message {
+    margin-bottom: 15px;
+    display: flex;
+}
+
+.user-message {
+    justify-content: flex-end;
+}
+
+.bot-message .message-bubble {
+    background: #f0f9ff;
+    color: #0c4a6e;
+    border-radius: 15px 15px 15px 0;
+}
+
+.user-message .message-bubble {
+    background: #e0f2fe;
+    color: #0c4a6e;
+    border-radius: 15px 15px 0 15px;
+}
+
+.message-bubble {
+    padding: 10px 15px;
+    max-width: 80%;
+}
+
+.chatbot-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.chatbot-input input {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+}
+
+.chatbot-input button {
+    background: #0ea5e9;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    margin-left: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}

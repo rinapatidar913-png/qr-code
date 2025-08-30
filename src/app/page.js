@@ -1,103 +1,260 @@
-import Image from "next/image";
+"use client"
+import React, { useEffect } from 'react';
+import { translations } from './languages';
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    useEffect(() => {
+    function changeLanguage(lang) {
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        if (translations[lang]) {
+            Object.keys(translations[lang]).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+        }
+    }
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    function makeCall(number) {
+        if (confirm('कॉल करना चाहते हैं ' + number + ' पर?')) {
+            window.location.href = 'tel:' + number;
+        }
+    }
+
+    function shareLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const lat = position.coords.latitude;
+                const lng = position.coords.longitude;
+                const message = `आपातकाल: आर्यन शर्मा का current location: https://maps.google.com/?q=${lat},${lng}`;
+                
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Emergency Location',
+                        text: message
+                    });
+                } else {
+                    alert('Please copy the following message manually: ' + message);
+                }
+            });
+        } else {
+            alert('Geolocation is not supported by this browser.');
+        }
+    }
+
+    function getDirections() {
+        const homeAddress = "123, Model Town, Delhi - 110009";
+        const url = `https://maps.google.com/?q=${encodeURIComponent(homeAddress)}`;
+        window.open(url, '_blank');
+    }
+
+    function updateTimestamp() {
+        const now = new Date();
+        const timestamp = now.toLocaleString('hi-IN');
+        document.getElementById('timestamp').innerHTML = 
+            `Last Updated: ${timestamp} | QR Generated by SafeKid Solutions`;
+    }
+
+    updateTimestamp();
+    const interval = setInterval(updateTimestamp, 60000);
+
+    const emergencySection = document.querySelector('.emergency-contacts');
+    const pulseInterval = setInterval(() => {
+        emergencySection.style.boxShadow = '0 0 20px rgba(255, 107, 107, 0.3)';
+        setTimeout(() => {
+            emergencySection.style.boxShadow = 'none';
+        }, 1000);
+    }, 3000);
+
+    // Add event listeners to the buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => changeLanguage(btn.textContent === 'हिंदी' ? 'hi' : (btn.textContent === 'English' ? 'en' : 'mr')));
+    });
+
+    document.querySelectorAll('.call-button').forEach(btn => {
+        btn.addEventListener('click', () => makeCall(btn.parentElement.textContent.match(/\+91[\s\S]*/)[0].trim()));
+    });
+
+    document.getElementById('share-location-btn').addEventListener('click', shareLocation);
+    document.getElementById('get-directions-btn').addEventListener('click', getDirections);
+
+    return () => {
+      clearInterval(interval);
+      clearInterval(pulseInterval);
+    };
+  }, []);
+
+  return (
+    <>
+      <div className="language-selector">
+          <button className="lang-btn active" >हिंदी</button>
+          <button className="lang-btn" >English</button>
+          <button className="lang-btn" >मराठी</button>
+      </div>
+
+      <div className="container">
+          <div className="header">
+              <div className="emergency-badge">🚨 EMERGENCY CONTACT INFO</div>
+              <div className="student-photo"></div>
+              <h1 id="student-name">आर्यन शर्मा</h1>
+              <p id="class-info">कक्षा: 8वीं - A | रोल नं: 25</p>
+          </div>
+          
+          <div className="main-content">
+              <div className="info-grid">
+                  
+                  <div className="info-section">
+                      <div className="section-title">
+                          <div className="section-icon">👤</div>
+                          <span id="basic-info-title">बुनियादी जानकारी</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="student-name-label">छात्र का नाम:</span>
+                          <span className="info-value">आर्यन शर्मा</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="father-name-label">पिता का नाम:</span>
+                          <span className="info-value">राजेश शर्मा</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="mother-name-label">माता का नाम:</span>
+                          <span className="info-value">प्रिया शर्मा</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="blood-group-label">रक्त समूह:</span>
+                          <span className="info-value"><span className="blood-group">O+</span></span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="age-label">उम्र:</span>
+                          <span className="info-value">13 साल</span>
+                      </div>
+                  </div>
+
+                  
+                  <div className="info-section">
+                      <div className="section-title">
+                          <div className="section-icon">🏫</div>
+                          <span id="school-info-title">स्कूल की जानकारी</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="school-name-label">स्कूल का नाम:</span>
+                          <span className="info-value">दिल्ली पब्लिक स्कूल</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="class-section-label">कक्षा व शाखा:</span>
+                          <span className="info-value">8वीं - A</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="roll-number-label">रोल नंबर:</span>
+                          <span className="info-value">25</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="school-contact-label">स्कूल संपर्क:</span>
+                          <span className="info-value contact-number">011-2567-8900</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="teacher-name-label">क्लास टीचर:</span>
+                          <span className="info-value">श्रीमती अनिता वर्मा</span>
+                      </div>
+                  </div>
+
+                  
+                  <div className="info-section emergency-contacts">
+                      <div className="section-title">
+                          <div className="section-icon">📞</div>
+                          <span id="emergency-contacts-title">आपातकालीन संपर्क</span>
+                      </div>
+                      <div className="contact-item">
+                          <div className="contact-name" id="father-contact">पिता - राजेश शर्मा</div>
+                          <div className="contact-number">
+                              +91 98765-43210 
+                              <button className="call-button" >📞 कॉल करें</button>
+                          </div>
+                      </div>
+                      <div className="contact-item">
+                          <div className="contact-name" id="mother-contact">माता - प्रिया शर्मा</div>
+                          <div className="contact-number">
+                              +91 98765-43211 
+                              <button className="call-button" >📞 कॉल करें</button>
+                          </div>
+                      </div>
+                      <div className="contact-item">
+                          <div className="contact-name" id="guardian-contact">अभिभावक - दादा जी</div>
+                          <div className="contact-number">
+                              +91 98765-43212 
+                              <button className="call-button" >📞 कॉल करें</button>
+                          </div>
+                      </div>
+                  </div>
+
+                  
+                  <div className="info-section">
+                      <div className="section-title">
+                          <div className="section-icon">⚕️</div>
+                          <span id="medical-info-title">चिकित्सा जानकारी</span>
+                      </div>
+                      <div className="medical-alert">
+                          <h4 id="allergies-title">🚨 एलर्जी की जानकारी:</h4>
+                          <div className="medical-list" id="allergies-list">मूंगफली, धूल, पराग कण</div>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="medical-conditions-label">स्वास्थ्य स्थिति:</span>
+                          <span className="info-value">दमा (हल्का)</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="medications-label">नियमित दवाएं:</span>
+                          <span className="info-value">इन्हेलर (आपातकाल में)</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="doctor-contact-label">पारिवारिक डॉक्टर:</span>
+                          <span className="info-value contact-number">डॉ. सुमित्रा (+91 98765-43213)</span>
+                      </div>
+                  </div>
+
+                  <div className="info-section health-status">
+                    <div className="section-title">
+                        <div className="section-icon">❤️</div>
+                        <span id="health-status-title">Health Status</span>
+                    </div>
+                    <div className="status-indicator">
+                        <div className="status-dot"></div>
+                        <span className="status-text">Normal</span>
+                    </div>
+                    <div className="notes-section">
+                        <h4>Recent Notes:</h4>
+                        <ul className="notes-list">
+                            <li>Annual check-up completed on 20/08/2025.</li>
+                            <li>Seasonal allergy symptoms observed.</li>
+                        </ul>
+                    </div>
+                  </div>
+
+                  <div className="info-section location-section">
+                      <div className="section-title">
+                          <div className="section-icon">📍</div>
+                          <span id="location-title">स्थान व अतिरिक्त जानकारी</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="address-label">पता:</span>
+                          <span className="info-value">123, मॉडल टाउन, दिल्ली - 110009</span>
+                      </div>
+                      <div className="info-item">
+                          <span className="info-label" id="transport-label">परिवहन:</span>
+                          <span className="info-value">स्कूल बस - रूट नं. 5</span>
+                      </div>
+                      <button className="location-btn" id="share-location-btn">📍 Current Location Share करें</button>
+                      <button className="location-btn" id="get-directions-btn">🗺️ घर का रास्ता दिखाएं</button>
+                  </div>
+              </div>
+          </div>
+          
+          <div className="timestamp" id="timestamp">
+              Last Updated: 30 Aug 2025, 10:30 AM | QR Generated by SafeKid Solutions
+          </div>
+      </div>
+    </>
   );
 }
