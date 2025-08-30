@@ -1,8 +1,11 @@
+'use client';
 import React from 'react';
+import UseClient from './useClient';
 
 export default function Home() {
   return (
     <>
+      <UseClient />
       <div className="language-selector">
           <button className="lang-btn active" data-lang="hi">हिंदी</button>
           <button className="lang-btn" data-lang="en">English</button>
